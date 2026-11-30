@@ -1,0 +1,403 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/lambda-studio/v1/schema.json",
+  "title": "LAMBDA-studio database 1.0 bodies",
+  "$defs": {
+    "Expected": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "value"
+            },
+            "value": {
+              "type": "string",
+              "description": "At most 65536 UTF-8 bytes."
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "error"
+            },
+            "category": {
+              "enum": [
+                "syntax",
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "category"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "ProgramInput": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Trimmed, then limited to 120 characters."
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "At most 65536 UTF-8 bytes, checked by the service."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "name",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "Program": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "At most 65536 UTF-8 bytes, checked by the service."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "name",
+        "source",
+        "description",
+        "id",
+        "created_at",
+        "updated_at",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "ProgramEnvelope": {
+      "type": "object",
+      "properties": {
+        "program": {
+          "$ref": "#/$defs/Program"
+        }
+      },
+      "required": [
+        "program"
+      ],
+      "additionalProperties": false
+    },
+    "ProgramPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Program"
+          },
+          "maxItems": 100
+        },
+        "next_cursor": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "items",
+        "next_cursor"
+      ],
+      "additionalProperties": false
+    },
+    "CollectionInput": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Trimmed, then limited to 120 characters."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "Collection": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Case"
+          },
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "id",
+        "created_at",
+        "updated_at",
+        "revision",
+        "cases"
+      ],
+      "additionalProperties": false
+    },
+    "CollectionEnvelope": {
+      "type": "object",
+      "properties": {
+        "collection": {
+          "$ref": "#/$defs/Collection"
+        }
+      },
+      "required": [
+        "collection"
+      ],
+      "additionalProperties": false
+    },
+    "CollectionPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Collection"
+          },
+          "maxItems": 100
+        },
+        "next_cursor": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "items",
+        "next_cursor"
+      ],
+      "additionalProperties": false
+    },
+    "CaseInput": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Trimmed, then limited to 120 characters."
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "At most 65536 UTF-8 bytes, checked by the service."
+        },
+        "expected": {
+          "$ref": "#/$defs/Expected"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "name",
+        "source",
+        "expected"
+      ],
+      "additionalProperties": false
+    },
+    "Case": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "At most 65536 UTF-8 bytes, checked by the service."
+        },
+        "expected": {
+          "$ref": "#/$defs/Expected"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        }
+      },
+      "required": [
+        "name",
+        "source",
+        "expected",
+        "description",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "Health": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "version": {
+          "const": "1.0"
+        }
+      },
+      "required": [
+        "status",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "ErrorEnvelope": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "enum": [
+                "invalid_request",
+                "record_not_found",
+                "duplicate_name",
+                "revision_conflict",
+                "capacity_limit",
+                "internal_error",
+                "precondition_required"
+              ]
+            },
+            "message": {
+              "type": "string"
+            },
+            "current_revision": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "code": {
+                    "const": "revision_conflict"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "current_revision"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

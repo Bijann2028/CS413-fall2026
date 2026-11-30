@@ -1,0 +1,52 @@
+{
+  "python": "3.12.10",
+  "browser": "msedge 158.0.4370.45",
+  "checks": [
+    {
+      "check": "B1",
+      "outcome": "passed",
+      "observed": "Keyboard save; browser reload retained the program in the running database; open restored exact source."
+    },
+    {
+      "check": "B2",
+      "outcome": "passed",
+      "observed": "Unsaved edits offered save/discard/cancel; cancel preserved edits, save persisted them, discard reloaded the saved source."
+    },
+    {
+      "check": "B3",
+      "outcome": "passed",
+      "observed": "Real competing HTTP update caused a visible conflict; local source 5 remained; server source 99 was not overwritten; reload recovered revision 3."
+    },
+    {
+      "check": "B4",
+      "outcome": "passed",
+      "observed": "Created and reloaded a collection; added four cases, deleted one, and edited a case in place while retaining ordered cases."
+    },
+    {
+      "check": "B5",
+      "outcome": "passed",
+      "observed": "Real LAMBDA3 HTTP executions passed exact value 3, expected syntax error, and expected type error; no execution mock."
+    },
+    {
+      "check": "B6",
+      "outcome": "passed",
+      "observed": "Edited and saved case source 4 during a real pending run; the original result still used case ID and source 1 + 2, with all original expectations passing."
+    },
+    {
+      "check": "B7",
+      "outcome": "passed",
+      "observed": "An explicitly injected network failure counted as FAIL and did not stop the remaining real error cases; the next run recovered."
+    },
+    {
+      "check": "B8",
+      "outcome": "passed",
+      "observed": "Database network errors and validation errors were visible, preserved edits, and recovered by reloading."
+    },
+    {
+      "check": "B9",
+      "outcome": "passed",
+      "observed": "390px layout had no horizontal overflow; keyboard focus had a visible outline; pass/fail is expressed in text; no browser JavaScript errors."
+    }
+  ],
+  "page_errors": []
+}

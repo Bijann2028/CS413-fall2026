@@ -1,0 +1,18 @@
+:root{font-family:system-ui,sans-serif;color:#1d302a;background:#f3f4ed;line-height:1.5}
+*{box-sizing:border-box}body{max-width:1280px;margin:0 auto;padding:32px 28px 60px}
+header{border-bottom:2px solid #1d302a;margin-bottom:20px;padding-bottom:16px}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(2.6rem,6vw,4.5rem);letter-spacing:-.045em;margin:0}
+h2{font-size:1.15rem;margin:0 0 20px}.eyebrow{letter-spacing:.15em;font-size:.75rem;font-weight:700}
+.notice{padding:14px 18px;background:#fff1cd;border-left:4px solid #82601a;border-radius:4px}
+#status{min-height:1.5em;font-weight:600;overflow-wrap:anywhere}#status.error{color:#9e2525}
+main{display:grid;grid-template-columns:1fr 1fr;gap:24px}section{padding:24px;background:#fff;border:1px solid #d1d9d1;border-radius:8px;min-width:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}label{display:block;font-size:.85rem;font-weight:650;margin:14px 0 6px}
+input,textarea,select{width:100%;font:inherit;border:1px solid #8a9c91;border-radius:4px;padding:10px;background:#fff;color:inherit;min-width:0}
+textarea{font-family:Consolas,monospace;resize:vertical}button{font:inherit;font-size:.85rem;border:1px solid #73887d;border-radius:4px;padding:9px 12px;background:#f4f6f2;color:inherit;cursor:pointer}
+button.primary{background:#235943;border-color:#235943;color:white}button:hover{filter:brightness(.95)}button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #bd6500;outline-offset:3px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+hr{border:0;border-top:1px solid #d1d9d1;margin:24px 0}.results{grid-column:1/-1}.results li{padding:12px 0;border-top:1px solid #d1d9d1;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem}.pass{color:#235943}.fail{color:#9e2525}
+dialog{max-width:500px;border:1px solid #73887d;border-radius:8px;padding:24px}dialog::backdrop{background:#17342888}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:760px){body{padding:18px 14px 40px}main{grid-template-columns:1fr}section{padding:18px}.results{grid-column:auto}}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAMBDA Studio · Memory Library</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><p class="eyebrow">CS413 / LAMBDA STUDIO</p><h1>Memory Library</h1>
+<p>Save programs. Collect tests. Run them against LAMBDA3.</p></header>
+<aside class="notice"><strong>Temporary storage:</strong> saved data survives browser reloads.
+All programs and collections are cleared when the database service stops.</aside>
+<p id="status" role="status" aria-live="polite">Connecting…</p>
+<div id="conflict" class="notice" hidden><strong>A newer version is saved.</strong>
+Your edits are still in the editor. Reload the server copy to continue.
+<button id="reload-conflict" type="button">Reload server copy</button></div>
+<main>
+<section aria-labelledby="program-heading"><h2 id="program-heading">01 / Programs</h2>
+<fieldset id="program-editor"><legend class="sr-only">Program editor</legend>
+<label for="program-list">Saved programs</label><select id="program-list"><option value="">Choose a program</option></select>
+<div class="actions"><button id="open-program">Open selected</button><button id="new-program">New program</button></div>
+<p id="program-state">New program · saved</p>
+<label for="program-name">Program name</label><input id="program-name" maxlength="120" autocomplete="off">
+<label for="program-description">Description</label><input id="program-description" maxlength="2000">
+<label for="program-source">LAMBDA source</label><textarea id="program-source" rows="10" spellcheck="false" placeholder="1 + 2"></textarea>
+<div class="actions"><button id="save-program" class="primary">Save program</button><button id="reload-program">Reload saved program</button><button id="delete-program">Delete program</button></div>
+</fieldset></section>
+<section aria-labelledby="collection-heading"><h2 id="collection-heading">02 / Test collections</h2>
+<fieldset id="collection-editor"><legend class="sr-only">Collection editor</legend>
+<label for="collection-list">Saved collections</label><select id="collection-list"><option value="">Choose a collection</option></select>
+<div class="actions"><button id="open-collection">Open selected</button><button id="new-collection">New collection</button></div>
+<p id="collection-state">New collection · saved</p>
+<label for="collection-name">Collection name</label><input id="collection-name" maxlength="120">
+<label for="collection-description">Description</label><input id="collection-description" maxlength="2000">
+<div class="actions"><button id="save-collection" class="primary">Save collection</button><button id="reload-collection">Reload collection</button><button id="delete-collection">Delete collection</button></div>
+<hr><label for="case-list">Ordered test cases</label><select id="case-list"><option value="">Choose a test case</option></select>
+<div class="actions"><button id="open-case">Edit selected case</button><button id="new-case">New case</button><button id="copy-source">Copy program source</button></div>
+<p id="case-state">New case · saved</p>
+<label for="case-name">Case name</label><input id="case-name" maxlength="120">
+<label for="case-description">Case description</label><input id="case-description" maxlength="2000">
+<label for="case-source">Source snapshot</label><textarea id="case-source" rows="5" spellcheck="false"></textarea>
+<label for="expected-kind">Expected outcome</label><select id="expected-kind"><option value="value">Successful formatted value</option><option value="syntax">Syntax error</option><option value="type">Type-check error</option></select>
+<label for="expected-value">Exact formatted value (for successful outcomes)</label><input id="expected-value" value="3">
+<div class="actions"><button id="save-case" class="primary">Save case</button><button id="delete-case">Delete case</button></div>
+</fieldset></section>
+<section class="results" aria-labelledby="run-heading"><h2 id="run-heading">03 / Run saved cases</h2>
+<label for="language-url">LAMBDA3 service endpoint</label><input id="language-url" value="http://127.0.0.1:8007/rpc" type="url">
+<p>Start the separate language service first. Runs use saved case snapshots; unsaved edits are excluded.</p>
+<button id="run-collection" class="primary">Run saved collection</button>
+<p id="run-summary" role="status" aria-live="polite">No collection run yet.</p>
+<ol id="results"></ol></section>
+</main>
+<dialog id="unsaved-dialog" aria-labelledby="unsaved-heading"><h2 id="unsaved-heading">Unsaved changes</h2><p id="unsaved-message"></p>
+<div class="actions"><button id="unsaved-save" class="primary">Save and continue</button><button id="unsaved-discard">Discard changes</button><button id="unsaved-cancel">Cancel</button></div></dialog>
+<script type="module" src="/static/studio.js"></script>
+</body></html>
