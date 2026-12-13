@@ -59,6 +59,9 @@ seven real samples on the VM, using the same 19 MiB/two-iteration/one-lane polic
   See [evidence/external-results.json](evidence/external-results.json).
 - **20 slides rendered and passed text-fit checks**. Each rendered slide was
   inspected for readability, clipping and layout. See evidence/slide-review.json.
+  This is preparation-time evidence; the submitted deck is the separately
+  verified PDF. The HTML slide builder and personal presentation helpers are
+  excluded from the submission.
 - The source trace ran against the real parser, type checker, evaluator and
   both code emitters: `let x = 1 + 2 in x * 4 end` has type sint and value 12.
   See evidence/lambda-trace.json.
@@ -70,14 +73,16 @@ python -B -m unittest discover -s MySolution/tests -v
 node --test MySolution/tests/runner.test.mjs
 python -B -m MySolution.tests.browser_check
 python -B -m MySolution.trace
-python -B -m MySolution.tests.render_slides
 python -B -m MySolution.maintenance benchmark
-python -B -m MySolution.tests.public_check https://requested-specific-acer-affiliated.trycloudflare.com --runtime "$env:LOCALAPPDATA/LambdaStudio-final" --output MySolution/evidence/public-host-results.json
 ```
 
 Use the installed virtual environment's Python in a fresh setup. The development
 session installed dependencies in a temporary directory outside the submission;
 that machine-specific PYTHONPATH is not needed with the documented venv setup.
+
+The public HTTPS probe is tests/public_check.py. Its restart check requires an
+authorized Azure operator; coordinate it using DEPLOYMENT.md rather than the
+retired laptop/tunnel launcher.
 
 ## Required test areas
 
