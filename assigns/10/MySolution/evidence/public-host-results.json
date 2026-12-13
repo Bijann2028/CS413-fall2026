@@ -1,0 +1,13 @@
+{
+  "time_utc": "2026-12-03T18:24:26.110935+00:00",
+  "origin": "https://requested-specific-acer-affiliated.trycloudflare.com",
+  "vantage": "host via public HTTPS, not an external-device check",
+  "https_page": true,
+  "registration_login_secure_cookie": true,
+  "unauthenticated_rejected": true,
+  "authenticated_save": true,
+  "cross_account_not_found": true,
+  "invalid_csrf_rejected": true,
+  "real_lambda3": true,
+  "restart_revokes_session_preserves_account_and_program": true
+}
