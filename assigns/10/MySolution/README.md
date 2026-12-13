@@ -14,8 +14,8 @@ The VM must remain running with sufficient credit during the review window.
 The Azure browser/security and full VM-reboot checks passed from the student's
 laptop outside the Azure hosting network. See the azure-* reports in evidence/.
 The December 3 phone report remains historical evidence for the previous
-laptop/tunnel deployment. [RESTART-GUIDE.md](RESTART-GUIDE.md) explains the
-current cloud setup; Start-Public.ps1 is only a local fallback launcher.
+laptop/tunnel deployment. [DEPLOYMENT.md](DEPLOYMENT.md) explains the current
+cloud setup and recovery procedures.
 
 ## Setup and start
 
@@ -161,9 +161,9 @@ not resilience to arbitrary hardware failure or a compromised operating system.
 ## Submission and explanation
 
 Recording (Google Drive): [watch or download the final presentation](https://drive.google.com/file/d/1s9mKpEGoKWzC9XffThpf0SSVB5DRhmLQ/view?usp=sharing)
-(31 minutes 26 seconds, 1080p), with [chapter timestamps](presentation/Presentation-chapters.txt).
+(31 minutes 26 seconds, 1080p).
 Required slide PDF: [presentation slides](presentation/Bijan_Nossoughi_Assign10_Slides.pdf),
-20 pages matching the HTML deck. The recording keeps the presenter's face visible
+20 pages. The recording keeps the presenter's face visible
 and includes actual unsaved-draft recovery after a 401 and reauthentication.
 The instructor's Piazza update requires a video link instead of video files
 in the submission. Use the Drive link above; local MP4 copies are excluded from
@@ -172,15 +172,10 @@ It combines the student's original camera/narration with the slides, actual
 source views, fresh test output and real Azure demonstrations. Video verification
 is recorded in evidence/presentation-video-review.json.
 
-Read [EXPLANATION.md](EXPLANATION.md), use [presentation/index.html](presentation/index.html)
-for the slides (arrow keys, N for notes, browser Print for a PDF), and use
-[PRESENTATION-SCRIPT.md](PRESENTATION-SCRIPT.md) for read-aloud narration and
-timed silent pauses. [PRESENTATION-EDITING-GUIDE.md](PRESENTATION-EDITING-GUIDE.md)
-contains the separate screen-capture and editing instructions.
-[PRESENTATION-NOTES.md](PRESENTATION-NOTES.md)
-is the shorter rehearsal outline. Slides use standalone HTML so
-they stay inside MySolution and work offline. The optional artifact presentation
-runtime was not available in this environment. No PowerPoint file is claimed.
+Read [EXPLANATION.md](EXPLANATION.md) for the technical report. The slide PDF
+and recording link above are the presentation deliverables. Personal speaking
+notes, editing instructions, and preparation-only files are excluded from the
+Git submission.
 
 Exclude video files, virtual environments, installed dependencies, caches,
 database files, test credentials, secrets, and runtime logs. Submit the latest
