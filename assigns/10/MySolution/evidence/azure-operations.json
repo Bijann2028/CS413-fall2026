@@ -1,0 +1,22 @@
+{
+    "time_utc":  "2026-12-05T01:21:24.913719+00:00",
+    "accounts":  12,
+    "records":  9,
+    "integrity":  "ok",
+    "schema_version":  1,
+    "services":  {
+                     "lambda-studio":  "active",
+                     "nginx":  "active",
+                     "lambda-studio-backup.timer":  "active",
+                     "certbot.timer":  "active"
+                 },
+    "boot_id":  "973fc182-7123-4243-9539-0f6930042261",
+    "backup_files":  1,
+    "database_mode":  "0o600",
+    "proxy_overwrites_client_header":  true,
+    "application_loopback_only":  true,
+    "full_vm_reboot_confirmed":  true,
+    "separate_backup_restore_validated":  true,
+    "linux_backend_tests_passed":  35,
+    "argon2_hash_verify_median_ms":  38.4
+}
