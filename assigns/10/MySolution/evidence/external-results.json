@@ -1,0 +1,13 @@
+{
+  "origin": "https://requested-specific-acer-affiliated.trycloudflare.com",
+  "time_utc": "2026-12-03T18:27:25.229Z",
+  "vantage": "external network (operator attestation)",
+  "https_page": true,
+  "registration_login": true,
+  "authenticated_save": true,
+  "unauthenticated_rejected": true,
+  "invalid_csrf_rejected": true,
+  "cross_account_not_found": true,
+  "restart_revokes_session_preserves_account_and_program": true,
+  "completed_utc": "2026-12-03T18:28:32.514Z"
+}
