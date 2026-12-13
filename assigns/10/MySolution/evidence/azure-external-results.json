@@ -1,0 +1,25 @@
+{
+  "record_type": "manual_student_attestation",
+  "origin": "https://cs413-bijan-2026-a73d.northcentralus.cloudapp.azure.com",
+  "recorded_utc": "2026-12-09T06:51:39Z",
+  "vantage": "Phone using cellular data (student attestation)",
+  "provenance": {
+    "source": "Student's chat confirmations of initial checks, final recovery check, and cellular connection",
+    "browser_export_available": false,
+    "exact_test_timestamps_available": false,
+    "note": "Manually recorded by Codex after the student confirmed that the verification page displayed all outside-network checks passed. The browser report could not be downloaded. recorded_utc is the documentation time, not a browser test timestamp."
+  },
+  "https_page": true,
+  "registration_login": true,
+  "authenticated_save": true,
+  "unauthenticated_rejected": true,
+  "invalid_csrf_rejected": true,
+  "cross_account_not_found": true,
+  "restart_revokes_session_preserves_account_and_program": true,
+  "operator_restart": {
+    "method": "Azure VM Run Command: systemctl restart lambda-studio",
+    "service_status_after_restart": "active",
+    "public_health_http_status_after_restart": 200,
+    "source": "Codex command output observed during this test"
+  }
+}
