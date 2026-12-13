@@ -5,8 +5,8 @@ Local default: `http://127.0.0.1:8010`. Public URL: see [DEPLOYMENT.md](DEPLOYME
 Current Azure origin: `https://cs413-bijan-2026-a73d.northcentralus.cloudapp.azure.com`.
 The executable OpenAPI 3.1 contract is [openapi.yaml](openapi.yaml), written in
 JSON syntax, which is valid YAML 1.2. [schema.json](schema.json) contains exact
-input, record, envelope, and authentication JSON Schemas. Rebuild with
-`python -B -m MySolution.build_contract` from `assigns/10/`.
+input, record, envelope, and authentication JSON Schemas. Automated contract
+tests validate the submitted schemas and check that routes match the application.
 
 ## Routes
 
