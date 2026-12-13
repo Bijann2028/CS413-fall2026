@@ -1,0 +1,8 @@
+{
+  "origin": "https://cs413-bijan-2026-a73d.northcentralus.cloudapp.azure.com",
+  "time_utc": "2026-12-13T00:46:06Z",
+  "real_password_change_revoked_other_session": true,
+  "save_returned_401": true,
+  "unsaved_source_preserved_before_and_after_reauthentication": true,
+  "production_restart_required": false
+}
