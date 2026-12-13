@@ -8,3 +8,16 @@ node_modules/
 *.log
 runtime/
 *.mp4
+/PRESENTATION-*.md
+/RESTART-GUIDE.md
+/Start-Public.ps1
+/deploy.py
+/build_slides.py
+/build_contract.py
+/azure/LEGACY-LAPTOP-DEPLOYMENT.md
+/presentation/Presentation-chapters.txt
+/presentation/index.html
+/presentation/slides.css
+/presentation/slides.js
+/presentation/slides.json
+/tests/render_slides.py
