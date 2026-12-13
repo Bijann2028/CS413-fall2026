@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>External deployment verification</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<header><h1>Deployment verification</h1><p>Run this page on cellular data or another network outside the host computer's environment.</p></header>
+<section><p>This creates two isolated accounts with random passwords held only in this tab's memory. The report contains results and no credentials. Keep the tab open during the restart check.</p>
+<label><input id="external" type="checkbox"> I am using an outside device/network.</label>
+<div class="actions"><button id="start" class="primary">Run initial checks</button><button id="finish" disabled>Check after application restart</button><button id="download" disabled>Download result report</button></div>
+<p id="probe-status" role="status" aria-live="polite">Ready.</p><pre id="probe-results"></pre></section><script type="module" src="/static/external-check.js"></script></body></html>
