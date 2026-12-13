@@ -1,0 +1,96 @@
+{
+  "source": "let x = 1 + 2 in x * 4 end",
+  "tokens": [
+    [
+      "let",
+      "let",
+      0
+    ],
+    [
+      "name",
+      "x",
+      4
+    ],
+    [
+      "=",
+      "=",
+      6
+    ],
+    [
+      "int",
+      "1",
+      8
+    ],
+    [
+      "+",
+      "+",
+      10
+    ],
+    [
+      "int",
+      "2",
+      12
+    ],
+    [
+      "in",
+      "in",
+      14
+    ],
+    [
+      "name",
+      "x",
+      17
+    ],
+    [
+      "*",
+      "*",
+      19
+    ],
+    [
+      "int",
+      "4",
+      21
+    ],
+    [
+      "end",
+      "end",
+      23
+    ],
+    [
+      "EOF",
+      "",
+      26
+    ]
+  ],
+  "ast": "D0Elets(arg1=fnlist_cons(arg1=D0Cval(arg1='x', arg2=D0Eop2(name='+', arg1=D0Eint(arg1=1), arg2=D0Eint(arg1=2)), ann=None, type_params=()), arg2=fnlist_nil()), arg2=D0Eop2(name='*', arg1=D0Evar(arg1='x'), arg2=D0Eint(arg1=4)))",
+  "type": "sint",
+  "value": "12",
+  "python_tail": [
+    "",
+    "_lambda_some_tag = object()",
+    "",
+    "def _lambda_main():",
+    "    _v1 = 1",
+    "    _v2 = 2",
+    "    _v3 = (_v1 + _v2)",
+    "    _v4 = 4",
+    "    _v5 = (_v3 * _v4)",
+    "    return _v5",
+    "",
+    "_lambda_result = _lambda_main()"
+  ],
+  "javascript_tail": [
+    "}",
+    "function _lambda_print(value) { console.log(_lambda_format(value)); return _lambda_tuple([]); }",
+    "",
+    "function _lambda_main() {",
+    "  let _v1 = 1;",
+    "  let _v2 = 2;",
+    "  let _v3 = (_v1 + _v2);",
+    "  let _v4 = 4;",
+    "  let _v5 = (_v3 * _v4);",
+    "  return _v5;",
+    "}",
+    "const _lambda_result = _lambda_main();"
+  ]
+}
