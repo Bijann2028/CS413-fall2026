@@ -1,0 +1,61 @@
+{
+  "checked_utc": "2026-12-13T00:49:06.538216+00:00",
+  "duration_seconds": 1886.38,
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "bytes": 126168411,
+  "original_narration_audio_packet_hash_matches": true,
+  "full_video_decode_passed": true,
+  "slides": 20,
+  "screen_events": 98,
+  "real_demo_workflows": [
+    {
+      "name": "registration-login",
+      "file": "registration-login.webm",
+      "workflow_assertions_passed": true
+    },
+    {
+      "name": "program-save-reload",
+      "file": "program-save-reload.webm",
+      "workflow_assertions_passed": true
+    },
+    {
+      "name": "second-account-empty",
+      "file": "second-account-empty.webm",
+      "workflow_assertions_passed": true
+    },
+    {
+      "name": "stale-write-conflict",
+      "file": "stale-write-conflict.webm",
+      "workflow_assertions_passed": true
+    },
+    {
+      "name": "collection-real-lambda3",
+      "file": "collection-real-lambda3.webm",
+      "workflow_assertions_passed": true
+    }
+  ],
+  "fresh_checks": [
+    {
+      "name": "backend-tests",
+      "exit_code": 0
+    },
+    {
+      "name": "node-tests",
+      "exit_code": 0
+    },
+    {
+      "name": "trace",
+      "exit_code": 0
+    }
+  ],
+  "real_401_draft_reauthentication_demo": {
+    "origin": "https://cs413-bijan-2026-a73d.northcentralus.cloudapp.azure.com",
+    "time_utc": "2026-12-13T00:46:06Z",
+    "real_password_change_revoked_other_session": true,
+    "save_returned_401": true,
+    "unsaved_source_preserved_before_and_after_reauthentication": true,
+    "production_restart_required": false
+  }
+}
