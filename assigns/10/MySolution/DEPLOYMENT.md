@@ -130,7 +130,7 @@ unprivileged systemd service, backup timer and certificate renewal.
 azure/stage.py validates a source checksum and database before staging a NEW
 host and refuses to overwrite an existing application/database.
 azure/package.py excludes credentials, databases, caches and installed tools.
-azure/README.md and RESTART-GUIDE.md provide the current cloud handoff.
+azure/README.md provides the current cloud handoff.
 
 Azure token caches, SSH private keys, live databases and migration snapshots
 remain outside the repository under the laptop's restricted
@@ -146,7 +146,6 @@ from safely retiring all resources. No teardown has been performed.
 
 ## Earlier laptop deployment
 
-The December 3 Cloudflare Tunnel setup is preserved in
-azure/LEGACY-LAPTOP-DEPLOYMENT.md. Its URL and reports are historical.
-Start-Public.ps1 is a laptop fallback launcher, not required for the Azure site.
-Do not run both as interchangeable writable stores after migration.
+The December 3 Cloudflare Tunnel reports remain historical evidence. Its
+retired laptop-launcher source and personal handoff notes are retained locally
+and excluded from the submission. Azure is the current public deployment.
