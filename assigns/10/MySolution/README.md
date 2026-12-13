@@ -160,13 +160,14 @@ not resilience to arbitrary hardware failure or a compromised operating system.
 
 ## Submission and explanation
 
-Finished recording: [final presentation video](presentation/Bijan_Nossoughi_Assign10_Presentation_Final.mp4)
+Recording (Google Drive): [watch or download the final presentation](https://drive.google.com/file/d/1s9mKpEGoKWzC9XffThpf0SSVB5DRhmLQ/view?usp=sharing)
 (31 minutes 26 seconds, 1080p), with [chapter timestamps](presentation/Presentation-chapters.txt).
 Required slide PDF: [presentation slides](presentation/Bijan_Nossoughi_Assign10_Slides.pdf),
 20 pages matching the HTML deck. The recording keeps the presenter's face visible
 and includes actual unsaved-draft recovery after a 401 and reauthentication.
-Use the file with `_Final` in its name for submission. The earlier MP4 without
-that suffix is superseded; it remained open in a video player during this update.
+The instructor's Piazza update requires a video link instead of video files
+in the submission. Use the Drive link above; local MP4 copies are excluded from
+Git tracking. Keep the recording accessible throughout the review period.
 It combines the student's original camera/narration with the slides, actual
 source views, fresh test output and real Azure demonstrations. Video verification
 is recorded in evidence/presentation-video-review.json.
@@ -181,6 +182,7 @@ is the shorter rehearsal outline. Slides use standalone HTML so
 they stay inside MySolution and work offline. The optional artifact presentation
 runtime was not available in this environment. No PowerPoint file is claimed.
 
-Exclude virtual environments, installed dependencies, caches, database files,
-test credentials, secrets, and runtime logs. This work has not been submitted
-to Gradescope or pushed to GitHub.
+Exclude video files, virtual environments, installed dependencies, caches,
+database files, test credentials, secrets, and runtime logs. Submit the latest
+GitHub revision on Gradescope, including this README's video link and the slide
+PDF. A GitHub push does not update an earlier Gradescope submission automatically.
